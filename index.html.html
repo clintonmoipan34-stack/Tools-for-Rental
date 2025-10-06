@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snapdragon Flashing Tool Rentals</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f8f8;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+    /* Rotating banner */
+    .banner {
+        width: 100%;
+        background-color: #222;
+        color: white;
+        padding: 10px 0;
+        overflow: hidden;
+        position: relative;
+    }
+    .banner p {
+        display: inline-block;
+        position: relative;
+        white-space: nowrap;
+        animation: scrollText 15s linear infinite;
+        font-size: 18px;
+    }
+    @keyframes scrollText {
+        from { transform: translateX(100%); }
+        to { transform: translateX(-100%); }
+    }
+
+    h1 {
+        color: #222;
+        margin: 20px 0;
+    }
+    .tool-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        padding: 20px;
+    }
+    .tool {
+        background-color: white;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .tool h3 {
+        margin-top: 0;
+    }
+    .add-cart {
+        background-color: #0078d7;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .add-cart:hover {
+        background-color: #005fa3;
+    }
+    .payment {
+        background-color: #fff;
+        margin: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .feedback {
+        background-color: #fff;
+        margin: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    textarea {
+        width: 90%;
+        height: 80px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        padding: 10px;
+        font-family: Arial;
+        resize: none;
+    }
+    button.submit-feedback {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+    .comments {
+        margin-top: 15px;
+        text-align: left;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .comment {
+        background-color: #f0f0f0;
+        border-radius: 8px;
+        padding: 8px;
+        margin-bottom: 8px;
+    }
+</style>
+</head>
+<body>
+
+<div class="banner">
+    <p>🤗 You are welcome! MDM file coming soon... 🤗</p>
+</div>
+
+<h1>Welcome to Snapdragon Flashing Tool Rental Services</h1>
+
+<div class="tool-list">
+    <div class="tool"><h3>1. Unlock Tool</h3><p>6hrs @ $2</p><button class="add-cart" onclick="redirectToTelegram()">Add to Cart</button></div>
+    <div class="tool"><h3>2. Android Multi Tool</h3><p>3hrs @ $1</p><button class="add-cart" onclick="redirectToTelegram()">Add to Cart</button></div>
+    <div class="tool"><h3>3. TSM Tool</h3><p>6hrs @ $2</p><button class="add-cart" onclick="redirectToTelegram()">Add to Cart</button></div>
+    <div class="tool"><h3>4. UAT Tool</h3><p>6hrs @ $3</p><button class="add-cart" onclick="redirectToTelegram()">Add to Cart</button></div>
+    <div class="tool"><h3>5. TFM Tool</h3><p>3hrs @ $2</p><button class="add-cart" onclick="redirectToTelegram()">Add to Cart</button></div>
+    <div class="tool"><h3>6. Android Win Tool</h3><p>48hrs @ $3</p><button class="add-cart" onclick="redirectToTelegram()">Add to Cart</button></div>
+    <div class="tool"><h3>7. Pandora Digital Tool</h3><p>48hrs @ $12</p><button class="add-cart" onclick="redirectToTelegram()">Add to Cart</button></div>
+    <div class="tool"><h3>8. DFT Tool</h3><p>48hrs @ $5</p><button class="add-cart" onclick="redirectToTelegram()">Add to Cart</button></div>
+    <div class="tool"><h3>9. Hydra Tool</h3><p>24hrs @ $3</p><button class="add-cart" onclick="redirectToTelegram()">Add to Cart</button></div>
+    <div class="tool"><h3>10. Anonyshu Tool</h3><p>12hrs @ $3</p><button class="add-cart" onclick="redirectToTelegram()">Add to Cart</button></div>
+</div>
+
+<div class="payment">
+    <h3>Supported Payment Methods</h3>
+    <p>1. Binance<br>2. M-Pesa<br>3. Airtel Money<br>4. PayPal<br>5. Bitcoin</p>
+</div>
+
+<div class="feedback">
+    <h3>💬 Leave a Feedback</h3>
+    <textarea id="feedbackText" placeholder="Write your feedback here..."></textarea><br>
+    <button class="submit-feedback" onclick="saveFeedback()">Submit Feedback</button>
+    <div class="comments" id="commentsSection"></div>
+</div>
+
+<script>
+function redirectToTelegram() {
+    window.location.href = "https://t.me/+254740559604";
+}
+
+// Save feedback to localStorage
+function saveFeedback() {
+    const text = document.getElementById("feedbackText").value.trim();
+    if (text === "") return alert("Please type a message first!");
+    let comments = JSON.parse(localStorage.getItem("comments")) || [];
+    comments.push(text);
+    localStorage.setItem("comments", JSON.stringify(comments));
+    document.getElementById("feedbackText").value = "";
+    displayComments();
+}
+
+// Display feedbacks
+function displayComments() {
+    let comments = JSON.parse(localStorage.getItem("comments")) || [];
+    const section = document.getElementById("commentsSection");
+    section.innerHTML = comments.map(c => `<div class='comment'>${c}</div>`).join("");
+}
+
+// Load existing comments on page load
+window.onload = displayComments;
+</script>
+
+</body>
+</html>
